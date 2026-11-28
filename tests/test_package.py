@@ -1,4 +1,7 @@
 import json
+import importlib.util
+import tempfile
+import zipfile
 import re
 import struct
 import unittest
@@ -50,6 +53,22 @@ class PackageTests(unittest.TestCase):
         interface = load("plugins/orinasako/plugin.json")["extensions"]["com.openai"]["interface"]
         for key in ("logo", "composerIcon"):
             self.assertTrue((PLUGIN / interface[key]).is_file())
+
+    def test_license_in_all_archives(self):
+        spec = importlib.util.spec_from_file_location("orinasako_packaging", ROOT / "scripts/package.py")
+        packaging = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(packaging)
+        self.assertIn("Apache License", (ROOT / "LICENSE").read_text(encoding="utf-8"))
+        self.assertIn("Copyright 2026 Orinasako", (ROOT / "NOTICE").read_text(encoding="utf-8"))
+        with tempfile.TemporaryDirectory() as tmp:
+            for source in (PLUGIN, ROOT / "platforms/claude-code", ROOT / "platforms/gemini-cli"):
+                target = Path(tmp) / (source.name + ".zip")
+                packaging.write_archive(source, target)
+                with zipfile.ZipFile(target) as archive:
+                    self.assertIsNone(archive.testzip())
+                    for name in ("LICENSE", "NOTICE"):
+                        self.assertEqual(archive.namelist().count(name), 1)
+                        self.assertEqual(archive.read(name), (ROOT / name).read_bytes())
 
 if __name__ == "__main__":
     unittest.main()

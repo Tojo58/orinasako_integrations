@@ -35,4 +35,8 @@ Voir `docs/publication.md` et `docs/recette.md`. Les packages sont préparés, p
 
 Contrats consultés : `Tojo58/orinasako.com`, branche `dev`, `docs/mcp-architecture.md` et `docs/mcp-directory-publication.md`. Logo : chemins vectoriels visibles de `packages/app-shared/public/icons/icon.svg`, blob `e976a42023281eb623fb647f3731ecb3f8b3ac48`. L’image de référence cachée a été retirée, puis le SVG a été rendu en PNG carré sur fond blanc.
 
-Les droits sur le code et la marque restent à préciser par le propriétaire avant publication publique. Aucun secret ou source métier n’est embarqué.
+Aucun secret ou source métier n’est embarqué.
+
+## Licence
+
+Le code et la documentation de ce dépôt sont distribués sous [Apache License 2.0](LICENSE), SPDX `Apache-2.0`. Voir [NOTICE](NOTICE) pour les mentions d’attribution. Le nom et le logo officiel Orinasako restent protégés ; les fichiers du logo ne sont pas couverts par la licence logicielle et peuvent accompagner les distributions à l’identique à titre d’attribution, sans suggérer une affiliation officielle. Cette licence ne s’étend pas au serveur MCP, au dépôt `orinasako.com` ni aux données des utilisateurs.
