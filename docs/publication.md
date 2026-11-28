@@ -19,3 +19,7 @@ Si souhaité, générer le manifeste Registry à partir de la version réelle de
 - https://developers.openai.com/plugins/deploy/app-review
 - https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp
 - https://geminicli.com/docs/extensions/reference/
+
+## Préparation OpenAI 0.2.1
+
+Le manifeste inclut les quatre liens de fiche, le logo, la licence et les notes de version. Renseigner dans le portail les cinq cas positifs et trois négatifs après les avoir exécutés sur les outils effectivement scannés (inclure les écritures disponibles). Fournir un compte fictif dédié et une vidéo accessible ; ne pas inscrire d’identifiants dans le ZIP. Ne pas inventer de nom d’outil ni de résultat. Vérifier les liens publics, le domaine et la conformité des annotations de lecture/écriture avant soumission.

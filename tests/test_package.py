@@ -21,6 +21,17 @@ class PackageTests(unittest.TestCase):
         self.assertEqual(manifest["extensions"]["com.openai"]["interface"]["capabilities"], ["Read", "Write"])
         for path in ("platforms/claude-code/.claude-plugin/plugin.json", "platforms/gemini-cli/gemini-extension.json"):
             self.assertEqual(load(path)["version"], manifest["version"])
+    def test_openai_listing(self):
+        manifest = load("plugins/orinasako/plugin.json")
+        self.assertEqual(manifest["license"], "Apache-2.0")
+        self.assertEqual(manifest["author"]["name"], "Orinasako")
+        extension = manifest["extensions"]["com.openai"]
+        interface = extension["interface"]
+        for key in ("websiteURL", "supportURL", "privacyPolicyURL", "termsOfServiceURL"):
+            self.assertTrue(interface[key].startswith("https://orinasako.com/"))
+        self.assertLessEqual(len(interface["shortDescription"]), 30)
+        self.assertTrue(extension["publication"]["release_notes"])
+
     def test_oauth(self):
         servers = load("plugins/orinasako/mcp.json")["mcpServers"]
         self.assertEqual(set(servers), {"orinasako"})

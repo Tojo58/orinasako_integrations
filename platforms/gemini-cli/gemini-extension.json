@@ -1,6 +1,6 @@
 {
   "name": "orinasako",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Consultez et modifiez les données autorisées de vos espaces Orinasako.",
   "mcpServers": {
     "orinasako": {

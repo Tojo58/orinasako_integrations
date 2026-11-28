@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "orinasako",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Consultez et modifiez les données autorisées de vos espaces Orinasako.",
   "extensions": {
     "com.openai": {
@@ -25,8 +25,26 @@
         ],
         "brandColor": "#172A44",
         "composerIcon": "./assets/logo.png",
-        "logo": "./assets/logo.png"
+        "logo": "./assets/logo.png",
+        "supportURL": "https://orinasako.com/contact"
+      },
+      "publication": {
+        "release_notes": "Version initiale pour la revue OpenAI : intégration MCP distante Orinasako en lecture et écriture selon les outils publiés et les permissions. Métadonnées de publication et licence Apache-2.0."
       }
     }
-  }
+  },
+  "author": {
+    "name": "Orinasako",
+    "url": "https://orinasako.com"
+  },
+  "homepage": "https://orinasako.com/mcp",
+  "repository": "https://github.com/Tojo58/orinasako_integrations",
+  "license": "Apache-2.0",
+  "keywords": [
+    "orinasako",
+    "mcp",
+    "crm",
+    "gestion",
+    "entreprise"
+  ]
 }

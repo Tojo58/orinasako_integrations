@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+- Métadonnées OpenAI de publication : support, auteur, dépôt, licence et notes de version.
+- Aucun changement des scopes métier ou du serveur MCP. Revue et OAuth réels à valider.
+
 ## 0.2.0
 - Prise en charge lecture et écriture métier : capacités Read/Write et scopes OAuth mcp:read/mcp:write.
 - Skills synchronisés, confirmations des mutations sensibles et respect de l’idempotence.
