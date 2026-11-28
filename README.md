@@ -25,7 +25,7 @@ Le ZIP OpenAI est créé dans `dist/`. Le ZIP est destiné au portail de soumiss
 | VS Code | Ajouter les entrées de `platforms/vscode/mcp.json` à `.vscode/mcp.json` |
 | Cursor | Ajouter les entrées de `platforms/cursor/mcp.json` à `.cursor/mcp.json` |
 
-L’utilisateur doit se connecter à Orinasako, choisir un espace et consentir aux outils autorisés. Ne pas demander de droits d’administration ou d’écriture. Pour les clients autres qu’OpenAI, vérifier les scopes réellement demandés à l’écran de consentement : un skill n’est pas une barrière de sécurité. Les permissions sont appliquées par Orinasako.
+L’utilisateur doit se connecter à Orinasako, choisir un espace et consentir aux outils autorisés. Le plugin prend en charge la lecture et l’écriture métier (`mcp:read`, `mcp:write`). ChatGPT/Codex et Gemini CLI demandent ces deux scopes ; pour les autres clients, la négociation OAuth dépend de leur implémentation et des métadonnées du serveur. Vérifier les scopes réellement accordés, reconnecter avec un nouveau consentement si nécessaire, et ne pas demander de scopes d’administration système. Un skill n’est pas une barrière de sécurité : Orinasako vérifie les permissions, le consentement, l’espace et les outils à chaque appel. Les écritures ne sont possibles que pour les outils effectivement publiés. Les opérations sensibles ou destructives nécessitent les confirmations applicables ; respecter également l’idempotence côté serveur.
 
 ## Publication
 

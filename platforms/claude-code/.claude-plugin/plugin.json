@@ -1,7 +1,7 @@
 {
   "name": "orinasako",
-  "version": "0.1.0",
-  "description": "Consultez et analysez les données autorisées de vos espaces Orinasako.",
+  "version": "0.2.0",
+  "description": "Consultez et modifiez les données autorisées de vos espaces Orinasako.",
   "author": {
     "name": "Orinasako"
   },

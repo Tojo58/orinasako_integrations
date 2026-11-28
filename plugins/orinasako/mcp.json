@@ -12,7 +12,8 @@
               "mode": "dcr"
             },
             "defaultScopes": [
-              "mcp:read"
+              "mcp:read",
+              "mcp:write"
             ],
             "resource": "https://mcp.orinasako.com/mcp"
           }

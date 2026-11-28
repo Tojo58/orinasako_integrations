@@ -18,7 +18,7 @@ class PackageTests(unittest.TestCase):
         manifest = load("plugins/orinasako/plugin.json")
         self.assertEqual(manifest["name"], "orinasako")
         self.assertRegex(manifest["version"], r"^\d+\.\d+\.\d+$")
-        self.assertEqual(manifest["extensions"]["com.openai"]["interface"]["capabilities"], ["Read"])
+        self.assertEqual(manifest["extensions"]["com.openai"]["interface"]["capabilities"], ["Read", "Write"])
         for path in ("platforms/claude-code/.claude-plugin/plugin.json", "platforms/gemini-cli/gemini-extension.json"):
             self.assertEqual(load(path)["version"], manifest["version"])
     def test_oauth(self):
@@ -30,8 +30,20 @@ class PackageTests(unittest.TestCase):
         auth = server["extensions"]["com.openai"]["auth"]
         self.assertEqual(auth["type"], "oauth")
         self.assertEqual(auth["client"], {"mode":"dcr"})
-        self.assertEqual(auth["defaultScopes"], ["mcp:read"])
+        self.assertEqual(auth["defaultScopes"], ["mcp:read", "mcp:write"])
         self.assertEqual(auth["resource"], URL)
+    def test_public_write_scopes(self):
+        gemini = load("platforms/gemini-cli/gemini-extension.json")["mcpServers"]["orinasako"]
+        self.assertEqual(gemini["oauth"], {"enabled": True, "scopes": ["mcp:read", "mcp:write"]})
+        self.assertIs(gemini["trust"], False)
+        auth = load("plugins/orinasako/mcp.json")["mcpServers"]["orinasako"]["extensions"]["com.openai"]["auth"]
+        for scopes in (auth["defaultScopes"], gemini["oauth"]["scopes"]):
+            self.assertFalse(any(scope.startswith("mcp:admin:") for scope in scopes))
+        skill = (PLUGIN / "skills/orinasako/SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("confirmation explicite", skill)
+        self.assertIn("idempotence", skill)
+        self.assertIn("nouveau consentement", skill)
+
     def test_logo(self):
         data = (PLUGIN / "assets/logo.png").read_bytes()
         self.assertEqual(data[:8], b"\x89PNG\r\n\x1a\n")

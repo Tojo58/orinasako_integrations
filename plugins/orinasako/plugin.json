@@ -1,18 +1,19 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "orinasako",
-  "version": "0.1.0",
-  "description": "Consultez et analysez les données autorisées de vos espaces Orinasako.",
+  "version": "0.2.0",
+  "description": "Consultez et modifiez les données autorisées de vos espaces Orinasako.",
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Orinasako",
-        "shortDescription": "Consultez vos données professionnelles Orinasako.",
-        "longDescription": "Recherchez et analysez les informations autorisées de vos applications Orinasako, dans votre espace de travail, après connexion à votre compte.",
+        "shortDescription": "Gérez votre espace Orinasako",
+        "longDescription": "Consultez, analysez, créez et modifiez les données de vos applications Orinasako selon les outils publiés, vos permissions et votre consentement. Les opérations sensibles nécessitent une confirmation. Certaines actions peuvent être indisponibles selon le module.",
         "developerName": "Orinasako",
         "category": "Productivity",
         "capabilities": [
-          "Read"
+          "Read",
+          "Write"
         ],
         "websiteURL": "https://orinasako.com/mcp",
         "privacyPolicyURL": "https://orinasako.com/politique-confidentialite",
