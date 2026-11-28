@@ -1,0 +1,10 @@
+{
+  "name": "orinasako",
+  "version": "0.1.0",
+  "description": "Consultez et analysez les données autorisées de vos espaces Orinasako.",
+  "mcpServers": {
+    "orinasako": {
+      "httpUrl": "https://mcp.orinasako.com/mcp"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "orinasako",
+  "version": "0.1.0",
+  "description": "Consultez et analysez les données autorisées de vos espaces Orinasako.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Orinasako",
+        "shortDescription": "Consultez vos données professionnelles Orinasako.",
+        "longDescription": "Recherchez et analysez les informations autorisées de vos applications Orinasako, dans votre espace de travail, après connexion à votre compte.",
+        "developerName": "Orinasako",
+        "category": "Productivity",
+        "capabilities": [
+          "Read"
+        ],
+        "websiteURL": "https://orinasako.com/mcp",
+        "privacyPolicyURL": "https://orinasako.com/politique-confidentialite",
+        "termsOfServiceURL": "https://orinasako.com/conditions-utilisation",
+        "defaultPrompt": [
+          "Recherche mes clients CRM.",
+          "Consulte les actifs de mon espace.",
+          "Résume mes indicateurs de ventes."
+        ],
+        "brandColor": "#172A44",
+        "composerIcon": "./assets/logo.png",
+        "logo": "./assets/logo.png"
+      }
+    }
+  }
+}

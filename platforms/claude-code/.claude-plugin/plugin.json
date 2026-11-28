@@ -1,0 +1,9 @@
+{
+  "name": "orinasako",
+  "version": "0.1.0",
+  "description": "Consultez et analysez les données autorisées de vos espaces Orinasako.",
+  "author": {
+    "name": "Orinasako"
+  },
+  "homepage": "https://orinasako.com/mcp"
+}

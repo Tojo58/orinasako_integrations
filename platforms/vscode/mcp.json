@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "orinasako": {
+      "type": "http",
+      "url": "https://mcp.orinasako.com/mcp"
+    }
+  }
+}
